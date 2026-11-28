@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "description": "Provider-neutral capability atlas record. Unknown values must remain null/unknown, never guessed.",
+  "required": [
+    "id",
+    "name",
+    "record_type",
+    "summary",
+    "status",
+    "evidence",
+    "sources",
+    "last_checked",
+    "next_review"
+  ],
+  "fields": {
+    "id": "stable string identifier",
+    "name": "human-readable name",
+    "record_type": [
+      "provider",
+      "product",
+      "capability",
+      "action",
+      "api",
+      "protocol",
+      "agent",
+      "model",
+      "runtime",
+      "dataset",
+      "device",
+      "standard",
+      "research",
+      "integration"
+    ],
+    "provider_id": "optional linked provider record",
+    "summary": "concise description",
+    "capabilities": [
+      "capability IDs or names"
+    ],
+    "actions": [
+      "action IDs or names"
+    ],
+    "interfaces": [
+      "REST",
+      "MCP",
+      "A2A",
+      "CLI",
+      "SDK",
+      "SSH",
+      "webhook",
+      "other"
+    ],
+    "access_state": [
+      "connected_tested",
+      "connected_untested",
+      "public_no_auth",
+      "oauth_required",
+      "credentials_required",
+      "manual_setup_required",
+      "unavailable",
+      "unknown"
+    ],
+    "authorization": "method and scope",
+    "cost": {
+      "currency": "USD or other",
+      "plan": "plan name",
+      "known_limits": [],
+      "overage_behavior": "",
+      "billing_risk": "low|medium|high|unknown"
+    },
+    "technical": {
+      "cpu": "",
+      "memory": "",
+      "gpu": "",
+      "storage": "",
+      "network": "",
+      "regions": [],
+      "runtimes": [],
+      "persistence": ""
+    },
+    "security": {
+      "isolation": "",
+      "secrets": "",
+      "permissions": "",
+      "data_retention": "",
+      "known_risks": []
+    },
+    "dependencies": [],
+    "alternatives": [],
+    "combinations": [],
+    "evaluation": {
+      "scores": {},
+      "hard_gates": {},
+      "decision": "adopt|pilot|watch|defer|reject|replace|unknown",
+      "rationale": ""
+    },
+    "verification": {
+      "status": "not_tested|partial|passed|failed",
+      "method": "",
+      "result": "",
+      "limitations": []
+    },
+    "evidence": {
+      "label": "observed|user-stated|inferred|hypothesis|unknown",
+      "confidence": "high|medium|low|unknown"
+    },
+    "sources": [
+      {
+        "url": "",
+        "publisher": "",
+        "source_type": "official_docs|pricing|terms|repository|standard|independent_test|community",
+        "published_at": null,
+        "checked_at": "ISO-8601",
+        "supports": ""
+      }
+    ],
+    "last_checked": "ISO-8601",
+    "next_review": "ISO-8601",
+    "supersedes": null,
+    "superseded_by": null,
+    "notes": []
+  }
+}
