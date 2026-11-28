@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-28",
+  "records": [
+    {
+      "id": "CAP-0001",
+      "name": "Vercel Sandbox",
+      "record_type": "runtime",
+      "summary": "Managed isolated Linux execution environment exposed through the connected Vercel integration.",
+      "status": "pilot",
+      "capabilities": [
+        "ephemeral cloud computer",
+        "shell command execution",
+        "file read/write",
+        "snapshot and desktop-control operations exposed by integration"
+      ],
+      "interfaces": [
+        "Vercel integration",
+        "shell"
+      ],
+      "access_state": "connected_tested",
+      "authorization": "Connected Vercel account; sandbox creation tested in existing project; disposable test deleted.",
+      "cost": {
+        "currency": "USD",
+        "plan": "Account plan allowance requires re-check before production",
+        "known_limits": [
+          "A temporary 1-vCPU, 2-GB sandbox was created for testing"
+        ],
+        "overage_behavior": "Not established in this test",
+        "billing_risk": "unknown"
+      },
+      "technical": {
+        "cpu": "1 vCPU tested",
+        "memory": "2 GB tested",
+        "gpu": "unknown",
+        "storage": "temporary workspace",
+        "network": "deny-all policy used during test",
+        "regions": [
+          "iad1"
+        ],
+        "runtimes": [
+          "Node.js 24.22.3",
+          "Python 3.14.4",
+          "Git 2.53.0"
+        ],
+        "persistence": "Ephemeral test; persistence/snapshot not tested"
+      },
+      "security": {
+        "isolation": "sandbox",
+        "secrets": "not tested",
+        "permissions": "sandbox network deny-all in test",
+        "data_retention": "test sandbox deleted",
+        "known_risks": [
+          "Production network policy and billing limits require separate verification"
+        ]
+      },
+      "dependencies": [
+        "Vercel project"
+      ],
+      "alternatives": [
+        "Cloudflare Containers",
+        "Upstash Box",
+        "E2B",
+        "Modal"
+      ],
+      "combinations": [
+        "Cloudflare Agents control plane",
+        "GitHub repository workflows"
+      ],
+      "evaluation": {
+        "scores": {},
+        "hard_gates": {
+          "access": "passed for disposable test",
+          "cost": "unknown for ongoing use"
+        },
+        "decision": "pilot",
+        "rationale": "Direct execution successfully tested using existing connected access."
+      },
+      "verification": {
+        "status": "passed",
+        "method": "Created sandbox, executed shell, inspected runtimes, created/read a file; stopped and deleted sandbox.",
+        "result": "Command execution and filesystem read/write succeeded.",
+        "limitations": [
+          "No public network access in test",
+          "No persistence, desktop, snapshot, GPU, or production workload test"
+        ]
+      },
+      "evidence": {
+        "label": "observed",
+        "confidence": "high"
+      },
+      "sources": [
+        {
+          "url": "https://vercel.com/docs/vercel-sandbox",
+          "publisher": "Vercel",
+          "source_type": "official_docs",
+          "published_at": null,
+          "checked_at": "2026-11-28",
+          "supports": "Sandbox platform documentation; account allowances require current confirmation."
+        }
+      ],
+      "last_checked": "2026-11-28",
+      "next_review": "2026-12-12",
+      "supersedes": null,
+      "superseded_by": null,
+      "notes": [
+        "Disposable reconnaissance sandbox deleted after test."
+      ]
+    },
+    {
+      "id": "CAP-0002",
+      "name": "Cloudflare Agents SDK",
+      "record_type": "product",
+      "summary": "Agent framework built around durable stateful runtime objects, scheduling, workflows, and MCP connectivity.",
+      "status": "pilot",
+      "capabilities": [
+        "persistent agent state",
+        "scheduled tasks",
+        "workflow orchestration",
+        "MCP client/server integration"
+      ],
+      "interfaces": [
+        "TypeScript SDK",
+        "MCP",
+        "Durable Objects",
+        "HTTP"
+      ],
+      "access_state": "connected_untested",
+      "authorization": "Cloudflare account authorization required for deployment; current account access not available through a dedicated connector in this session.",
+      "cost": {
+        "currency": "USD",
+        "plan": "Workers Free and Paid components; exact workload cost must be calculated",
+        "known_limits": [],
+        "overage_behavior": "Must verify before deployment",
+        "billing_risk": "medium"
+      },
+      "technical": {
+        "cpu": "Cloudflare Workers runtime",
+        "memory": "runtime limits apply",
+        "gpu": "not established",
+        "storage": "Durable Objects storage / SQLite",
+        "network": "Cloudflare network",
+        "regions": [],
+        "runtimes": [
+          "JavaScript",
+          "TypeScript"
+        ],
+        "persistence": "Durable object state designed to persist across requests and restarts"
+      },
+      "security": {
+        "isolation": "Cloudflare runtime isolation",
+        "secrets": "account bindings and secret management",
+        "permissions": "OAuth and scoped API tokens",
+        "data_retention": "deployment-specific",
+        "known_risks": [
+          "Remote MCP authorization and tool permission scopes require review"
+        ]
+      },
+      "dependencies": [
+        "Cloudflare account",
+        "Workers/Durable Objects"
+      ],
+      "alternatives": [
+        "Vercel functions",
+        "Upstash workflows",
+        "self-hosted orchestration"
+      ],
+      "combinations": [
+        "Vercel Sandbox",
+        "GitHub",
+        "remote MCP servers"
+      ],
+      "evaluation": {
+        "scores": {},
+        "hard_gates": {
+          "access": "not yet tested",
+          "cost": "not yet verified"
+        },
+        "decision": "pilot",
+        "rationale": "Promising durable control-plane architecture; deployment and pricing must be tested."
+      },
+      "verification": {
+        "status": "not_tested",
+        "method": "Documentation review only",
+        "result": "No account deployment test yet.",
+        "limitations": [
+          "No Cloudflare deployment or connected account operation verified"
+        ]
+      },
+      "evidence": {
+        "label": "inferred",
+        "confidence": "medium"
+      },
+      "sources": [
+        {
+          "url": "https://developers.cloudflare.com/agents/",
+          "publisher": "Cloudflare",
+          "source_type": "official_docs",
+          "published_at": null,
+          "checked_at": "2026-11-28",
+          "supports": "Agents SDK features and architecture."
+        },
+        {
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+          "publisher": "Cloudflare",
+          "source_type": "official_docs",
+          "published_at": "2026-10-27",
+          "checked_at": "2026-11-28",
+          "supports": "Cloudflare managed MCP endpoints and OAuth access."
+        }
+      ],
+      "last_checked": "2026-11-28",
+      "next_review": "2026-12-05",
+      "supersedes": null,
+      "superseded_by": null,
+      "notes": [
+        "Best current candidate for a durable control plane; not selected yet."
+      ]
+    },
+    {
+      "id": "CAP-0003",
+      "name": "Upstash Box",
+      "record_type": "product",
+      "summary": "Remote agent-computer environment with shell, files, browser and task scheduling interfaces.",
+      "status": "watch",
+      "capabilities": [
+        "remote computer",
+        "shell execution",
+        "filesystem",
+        "browser automation",
+        "scheduled tasks"
+      ],
+      "interfaces": [
+        "MCP",
+        "HTTP API"
+      ],
+      "access_state": "unknown",
+      "authorization": "Account and token requirements not yet checked.",
+      "cost": {
+        "currency": "USD",
+        "plan": "Free and paid tiers reported in preliminary research; re-verify official pricing",
+        "known_limits": [],
+        "overage_behavior": "unknown",
+        "billing_risk": "unknown"
+      },
+      "technical": {
+        "cpu": "reported small box 2 vCPU",
+        "memory": "reported 4 GB",
+        "gpu": "unknown",
+        "storage": "unknown",
+        "network": "unknown",
+        "regions": [],
+        "runtimes": [],
+        "persistence": "unknown"
+      },
+      "security": {
+        "isolation": "unknown",
+        "secrets": "unknown",
+        "permissions": "unknown",
+        "data_retention": "unknown",
+        "known_risks": [
+          "Provider docs and exact access/price need verification"
+        ]
+      },
+      "dependencies": [
+        "Upstash account"
+      ],
+      "alternatives": [
+        "Vercel Sandbox",
+        "E2B",
+        "Modal"
+      ],
+      "combinations": [
+        "Cloudflare Agents control plane"
+      ],
+      "evaluation": {
+        "scores": {},
+        "hard_gates": {
+          "access": "unknown",
+          "cost": "unknown"
+        },
+        "decision": "watch",
+        "rationale": "Strong conceptual fit; official plan details and direct access remain unverified."
+      },
+      "verification": {
+        "status": "not_tested",
+        "method": "Initial discovery only",
+        "result": "Not connected or tested.",
+        "limitations": [
+          "Do not rely on previously reported free-tier numbers until rechecked"
+        ]
+      },
+      "evidence": {
+        "label": "hypothesis",
+        "confidence": "low"
+      },
+      "sources": [
+        {
+          "url": "https://upstash.com/",
+          "publisher": "Upstash",
+          "source_type": "official_docs",
+          "published_at": null,
+          "checked_at": "2026-11-28",
+          "supports": "Provider entry point; specific Box docs and pricing to locate."
+        }
+      ],
+      "last_checked": "2026-11-28",
+      "next_review": "2026-12-05",
+      "supersedes": null,
+      "superseded_by": null,
+      "notes": [
+        "Prior research reported 5 CPU hours/month and 10 concurrent boxes; explicitly unverified pending official-source confirmation."
+      ]
+    },
+    {
+      "id": "CAP-0004",
+      "name": "Activepieces",
+      "record_type": "product",
+      "summary": "Automation platform with integrations, workflow actions and MCP/API access.",
+      "status": "watch",
+      "capabilities": [
+        "workflow automation",
+        "app integrations",
+        "action execution",
+        "MCP exposure"
+      ],
+      "interfaces": [
+        "MCP",
+        "API",
+        "webhooks"
+      ],
+      "access_state": "unknown",
+      "authorization": "Cloud signup or self-hosting route; not tested.",
+      "cost": {
+        "currency": "USD",
+        "plan": "Free cloud tier reported in preliminary research; exact credits and constraints need verification",
+        "known_limits": [],
+        "overage_behavior": "unknown",
+        "billing_risk": "unknown"
+      },
+      "technical": {
+        "cpu": "provider/self-hosted dependent",
+        "memory": "provider/self-hosted dependent",
+        "gpu": "not applicable",
+        "storage": "workflow and connection state",
+        "network": "provider/self-hosted dependent",
+        "regions": [],
+        "runtimes": [],
+        "persistence": "workflow platform state"
+      },
+      "security": {
+        "isolation": "deployment-specific",
+        "secrets": "connection credential storage",
+        "permissions": "connector scopes",
+        "data_retention": "deployment-specific",
+        "known_risks": [
+          "Third-party integration permissions and workflow execution need review"
+        ]
+      },
+      "dependencies": [
+        "Activepieces account or self-hosted host"
+      ],
+      "alternatives": [
+        "n8n",
+        "Pipedream",
+        "Zapier MCP"
+      ],
+      "combinations": [
+        "SUPEROBJECT action registry",
+        "Cloudflare Agents"
+      ],
+      "evaluation": {
+        "scores": {},
+        "hard_gates": {
+          "access": "unknown",
+          "cost": "unknown"
+        },
+        "decision": "watch",
+        "rationale": "Potentially broad action ecosystem; test actual API/MCP and plan limits."
+      },
+      "verification": {
+        "status": "not_tested",
+        "method": "Initial research only",
+        "result": "Not connected or tested.",
+        "limitations": [
+          "App/action counts and free-tier claims need direct verification"
+        ]
+      },
+      "evidence": {
+        "label": "hypothesis",
+        "confidence": "low"
+      },
+      "sources": [
+        {
+          "url": "https://www.activepieces.com/",
+          "publisher": "Activepieces",
+          "source_type": "official_docs",
+          "published_at": null,
+          "checked_at": "2026-11-28",
+          "supports": "Provider entry point; official pricing and MCP docs require direct review."
+        }
+      ],
+      "last_checked": "2026-11-28",
+      "next_review": "2026-12-05",
+      "supersedes": null,
+      "superseded_by": null,
+      "notes": [
+        "Promising action catalog; do not treat marketed integration counts as verified accessible actions."
+      ]
+    },
+    {
+      "id": "CAP-0005",
+      "name": "MCP managed server catalog",
+      "record_type": "protocol",
+      "summary": "Cloudflare's managed remote MCP endpoints expose provider APIs and specialized services through a standard tool interface.",
+      "status": "watch",
+      "capabilities": [
+        "tool discovery",
+        "API execution",
+        "documentation search",
+        "browser page retrieval",
+        "sandbox container operations"
+      ],
+      "interfaces": [
+        "MCP Streamable HTTP",
+        "OAuth"
+      ],
+      "access_state": "public_no_auth",
+      "authorization": "Cloudflare account OAuth required for account-scoped API operations.",
+      "cost": {
+        "currency": "USD",
+        "plan": "Endpoint-specific pricing/limits vary",
+        "known_limits": [],
+        "overage_behavior": "unknown",
+        "billing_risk": "unknown"
+      },
+      "technical": {
+        "cpu": "managed by provider",
+        "memory": "managed by provider",
+        "gpu": "unknown",
+        "storage": "service-specific",
+        "network": "remote HTTP",
+        "regions": [],
+        "runtimes": [],
+        "persistence": "service-specific"
+      },
+      "security": {
+        "isolation": "provider-managed execution",
+        "secrets": "OAuth or scoped API token",
+        "permissions": "selected OAuth permissions",
+        "data_retention": "service-specific",
+        "known_risks": [
+          "Powerful API surface requires least privilege and careful tool selection"
+        ]
+      },
+      "dependencies": [
+        "MCP-compatible client",
+        "Cloudflare OAuth for account operations"
+      ],
+      "alternatives": [
+        "Direct Cloudflare API",
+        "custom MCP servers"
+      ],
+      "combinations": [
+        "SUPEROBJECT gateway",
+        "Cloudflare Agents"
+      ],
+      "evaluation": {
+        "scores": {},
+        "hard_gates": {
+          "access": "public endpoint discovered; authorized use not tested"
+        },
+        "decision": "watch",
+        "rationale": "High leverage interface; authorization and operational behavior remain untested."
+      },
+      "verification": {
+        "status": "not_tested",
+        "method": "Official documentation review",
+        "result": "Endpoints documented; no OAuth connection performed.",
+        "limitations": [
+          "No authenticated tool invocation verified"
+        ]
+      },
+      "evidence": {
+        "label": "observed",
+        "confidence": "high"
+      },
+      "sources": [
+        {
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+          "publisher": "Cloudflare",
+          "source_type": "official_docs",
+          "published_at": "2026-10-27",
+          "checked_at": "2026-11-28",
+          "supports": "Managed remote MCP server catalog and authorization flow."
+        }
+      ],
+      "last_checked": "2026-11-28",
+      "next_review": "2026-12-12",
+      "supersedes": null,
+      "superseded_by": null,
+      "notes": []
+    }
+  ]
+}
