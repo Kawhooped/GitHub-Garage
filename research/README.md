@@ -9,6 +9,11 @@
 - [Experiment Record Protocol](protocols/experiment-record.md) — how tests are recorded.
 - [Publishing Protocol](protocols/publishing.md) — how findings become durable records.
 
+## Capability discovery
+- [SUPEROBJECT Capability Atlas](capability-atlas/) — a living registry of computing resources, APIs, actions, protocols, agents, costs, risks, and opportunities.
+- [Evaluation framework](capability-atlas/criteria.md) — expanded criteria and test protocol.
+- [Structured catalog](capability-atlas/catalog.json) — candidate records with evidence and freshness fields.
+
 ## Study index
 | ID | Study | Status |
 |---|---|---|
@@ -18,6 +23,7 @@
 | CS-003 | [Independent Research Entities](studies/CS-003-entities.md) | Planned |
 | CS-004 | [Continuity, Backup & Recovery](studies/CS-004-recovery.md) | Planned |
 | CS-005 | [Research Activity & Observability](studies/CS-005-observability.md) | Planned |
+| CS-006 | [SUPEROBJECT Capability Atlas](studies/CS-006-superobject-capability-atlas.md) | Active |
 
 ## Evidence labels
 - **Observed:** directly inspected or measured.
