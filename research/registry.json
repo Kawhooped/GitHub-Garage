@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-22",
+  "updated": "2026-11-28",
   "project": "Code Space",
   "principle": "Independent intelligence. Shared knowledge. Recoverable work.",
   "evidence_labels": [
@@ -106,6 +106,31 @@
       "verified_findings": 0,
       "open_questions": 4,
       "next_action": "Specify the minimum useful dashboard fields."
+    },
+    {
+      "id": "CS-006",
+      "title": "SUPEROBJECT Capability Atlas",
+      "area": "Capability discovery",
+      "status": "active",
+      "objective": "Continuously discover, evaluate, connect, and preserve the world's useful computing capabilities so the SUPEROBJECT can turn high-level intentions into verified outcomes with minimal user intervention.",
+      "document": "studies/CS-006-superobject-capability-atlas.md",
+      "tags": [
+        "superobject",
+        "capabilities",
+        "compute",
+        "agents",
+        "apis",
+        "mcp",
+        "infrastructure",
+        "discovery",
+        "evaluation",
+        "pricing",
+        "security",
+        "interoperability"
+      ],
+      "verified_findings": 2,
+      "open_questions": 12,
+      "next_action": "Populate the catalog, reconcile the Workshop Gateway deployment, and compare the leading control-plane and execution candidates using matched tests."
     }
   ]
 }
